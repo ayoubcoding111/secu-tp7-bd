@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Persons</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Gestion des Persons</h1>
+
+    <!-- Exo 16 - Mini-App (voir slides 43-44) : un lien par action -->
+    <nav>
+        <a href="formAdd.php">Ajouter</a>
+        <a href="formUpdate.php">Modifier</a>
+        <a href="formDelete.php">Supprimer</a>
+        <a href="persons.php">Liste (PHP)</a>
+        <a href="dataJson.php">JSON</a>
+    </nav>
+
+    <!-- Tableau rempli dynamiquement à partir de dataJson.php (voir slide 44) -->
+    <table id="tableau">
+        <thead><tr><th>ID</th><th>NOM</th><th>PRENOM</th><th>POINTS</th></tr></thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        // Récupère les données JSON et remplit le tableau
+        fetch('dataJson.php')
+            .then(r => r.json())
+            .then(data => {
+                const tbody = document.querySelector('#tableau tbody');
+                data.forEach(p => {
+                    const tr = document.createElement('tr');
+                    [p.id, p.nom, p.prenom, p.points].forEach(v => {
+                        const td = document.createElement('td');
+                        td.textContent = v; // textContent : pas d'injection HTML
+                        tr.appendChild(td);
+                    });
+                    tbody.appendChild(tr);
+                });
+            });
+    </script>
+</body>
+</html>
