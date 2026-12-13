@@ -1,19 +1,24 @@
 TP7 - Persistance des données (PHP + MySQL) - Installation
 ===========================================================
 
-1. Copier tout le dossier dans C:\wamp64\www\tp7
+Organisation des dossiers :
+- php/  : l'application web (Exo 12 à 16) - fichiers PHP, index.html et style.css
+- sql/  : setup.sql (création de la base) et tp7_exos_4_10.sql (requêtes des Exo 4 à 10)
+- txt/  : ce fichier et tp7_exos_4_10_output.txt (résultat des requêtes des Exo 4 à 10)
+
+Étapes :
+1. Copier le CONTENU du dossier php/ dans C:\wamp64\www\tp7
 2. Démarrer Wamp et attendre que l'icône devienne verte.
    (Si MySQL ne démarre pas : un autre MySQL utilise peut-être le port 3306,
     l'arrêter dans une PowerShell admin :  Stop-Service MySQL80 )
 3. Créer la base : phpMyAdmin (http://localhost/phpmyadmin, user root, mot de passe vide,
-   serveur MySQL) -> onglet SQL -> coller le contenu de setup.sql -> Exécuter.
-   (Les requêtes des Exo 4 à 10 sont dans sql/tp7_exos_4_10.sql)
+   serveur MySQL) -> onglet SQL -> coller le contenu de sql/setup.sql -> Exécuter.
 4. Ouvrir http://localhost/tp7/index.html
 
 Paramètres MySQL (slide 2) : localhost, port 3306, user root, mot de passe vide.
 Base : db_persons   Table : person
 
-Fichiers :
+Fichiers du dossier php/ :
 - index.html            Exo 16 : accueil (menu + tableau)
 - persons.php           Exo 12 : liste des personnes
 - formAdd.php / addPerson.php         Exo 13 : ajout
@@ -22,8 +27,6 @@ Fichiers :
 - dataJson.php          Exo 16 : données au format JSON
 - db.php                connexion PDO commune
 - style.css             feuille de style
-- setup.sql             création de la base + données de test
-- sql/                  requêtes des Exo 4-10 et leur résultat
 
 Exo 1-3 et 11 se font à la main (installation, démarrage/arrêt du service,
 client MySQL console, phpMyAdmin).
